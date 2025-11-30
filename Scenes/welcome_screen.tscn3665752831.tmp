@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://ce2rmebhv6epg"]
+
+[ext_resource type="Script" uid="uid://c0f20sdscjasc" path="res://Scripts/welcome_screen.gd" id="1_o5oub"]
+[ext_resource type="PackedScene" uid="uid://dhlmexai62siw" path="res://Scenes/main.tscn" id="2_18ppi"]
+[ext_resource type="Script" uid="uid://cl108i87t4olp" path="res://Scripts/font_size_expand_to_button.gd" id="3_ir4ir"]
+
+[node name="WelcomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5oub")
+main_game_scene = ExtResource("2_18ppi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Title" type="Label" parent="VBoxContainer/CenterContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 100
+text = "Card Matching Game"
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartGameButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_ir4ir")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/StartGameButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Start Game"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_ir4ir")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/SettingsButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_bottom = 145.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 150
+text = "X"
