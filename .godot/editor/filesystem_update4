@@ -1,1 +1,6 @@
+res://Scenes/after_craft_game_clicked.tscn
+res://Scenes/after_craft_game_clicked.gd
+res://Scripts/After_Start_Game_Clicked.gd
+res://Scripts/welcome_screen.gd
+res://Scripts/after_craft_game_clicked.gd
 res://Scenes/after_start_game_clicked.tscn

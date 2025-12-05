@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cvgffwv6rnyk6"]
+[gd_scene load_steps=6 format=3 uid="uid://cvgffwv6rnyk6"]
 
 [ext_resource type="Script" uid="uid://b0pgq5iyh0c30" path="res://Scripts/FontSyncHBoxContainer.gd" id="1_73sba"]
 [ext_resource type="Script" uid="uid://ujh5grrf8pdo" path="res://Scripts/After_Start_Game_Clicked.gd" id="1_lcbmn"]
 [ext_resource type="Script" uid="uid://cl108i87t4olp" path="res://Scripts/font_size_expand_to_button.gd" id="2_lcbmn"]
 [ext_resource type="Texture2D" uid="uid://5g7wbj2apktn" path="res://Assets/x-mark-128.png" id="3_qn8f4"]
+[ext_resource type="Texture2D" uid="uid://6taf41ajnx8r" path="res://Assets/back-arrow-128.png" id="4_qn8f4"]
 
 [node name="AfterStartGameClicked" type="Control"]
 layout_mode = 3
@@ -65,16 +66,27 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Existing Game"
 
-[node name="ExitButton" type="Button" parent="."]
-custom_minimum_size = Vector2(150, 150)
+[node name="TopCenterButtons" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -75.0
-offset_right = 75.0
+offset_left = -152.5
+offset_right = 152.5
 offset_bottom = 150.0
 grow_horizontal = 2
+theme_override_constants/separation = 5
+
+[node name="BackButton" type="Button" parent="TopCenterButtons"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("4_qn8f4")
+flat = true
+
+[node name="ExitButton" type="Button" parent="TopCenterButtons"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
 icon = ExtResource("3_qn8f4")
 flat = true
 icon_alignment = 1
