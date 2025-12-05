@@ -1,0 +1,151 @@
+[gd_scene load_steps=6 format=3 uid="uid://dcu0xswfcxefc"]
+
+[ext_resource type="Script" uid="uid://b0pgq5iyh0c30" path="res://Scripts/FontSyncHBoxContainer.gd" id="1_gwf54"]
+[ext_resource type="Script" uid="uid://dxk8x2bv5xwem" path="res://Scripts/crafting_pair_amount_selection.gd" id="1_rdk7o"]
+[ext_resource type="Script" uid="uid://cl108i87t4olp" path="res://Scripts/font_size_expand_to_button.gd" id="2_bnywh"]
+[ext_resource type="Texture2D" uid="uid://6taf41ajnx8r" path="res://Assets/back-arrow-128.png" id="4_80xh3"]
+[ext_resource type="Texture2D" uid="uid://5g7wbj2apktn" path="res://Assets/x-mark-128.png" id="5_k7yuh"]
+
+[node name="CraftingPairAmountSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rdk7o")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Title" type="Label" parent="VBoxContainer/CenterContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 100
+text = "Select a Pair Amount"
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("1_gwf54")
+
+[node name="ThreeButton" type="Button" parent="VBoxContainer/HBoxContainer" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/ThreeButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "3"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="FourButton" type="Button" parent="VBoxContainer/HBoxContainer" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/FourButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "4"
+
+[node name="Spacer2" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="FiveButton" type="Button" parent="VBoxContainer/HBoxContainer" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/FiveButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "5"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("1_gwf54")
+
+[node name="SixButton" type="Button" parent="VBoxContainer/HBoxContainer2" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/SixButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "6"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="SevenButton" type="Button" parent="VBoxContainer/HBoxContainer2" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/SevenButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "7"
+
+[node name="Spacer2" type="Control" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="EightButton" type="Button" parent="VBoxContainer/HBoxContainer2" groups=["managed_font_buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_bnywh")
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/EightButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "8"
+
+[node name="TopCenterButtons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -152.5
+offset_right = 152.5
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_constants/separation = 5
+
+[node name="BackButton" type="Button" parent="TopCenterButtons"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("4_80xh3")
+flat = true
+
+[node name="ExitButton" type="Button" parent="TopCenterButtons"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+icon = ExtResource("5_k7yuh")
+flat = true
+icon_alignment = 1
+expand_icon = true
