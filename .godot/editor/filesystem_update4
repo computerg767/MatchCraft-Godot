@@ -3,3 +3,6 @@ res://Scripts/crafting_pair_amount_selection.gd
 res://Scripts/after_craft_game_clicked.gd
 res://Scenes/after_craft_game_clicked.tscn
 res://Scenes/welcome_screen.tscn
+res://Scenes/crafting_pair_three.tscn
+res://Scripts/crafting_pair_three_scrollcontainer.gd
+res://Scenes/crafting_pair_three.gd
