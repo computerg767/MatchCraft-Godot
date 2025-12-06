@@ -25,7 +25,7 @@ func _on_back_pressed():
 	get_tree().change_scene_to_file("res://Scenes/after_craft_game_clicked.tscn")
 
 func _on_three_pressed():
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://Scenes/crafting_pair_three.tscn")
 	
 func _on_four_pressed():
 	get_tree().quit()
