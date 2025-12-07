@@ -1,9 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://bkptqfx6hof7b"]
+[gd_scene load_steps=2 format=3 uid="uid://bkptqfx6hof7b"]
 
-[ext_resource type="Script" uid="uid://deii5nnqwtmwd" path="res://Scripts/crafting_pair_three_scrollcontainer.gd" id="1_4enoh"]
-[ext_resource type="Texture2D" uid="uid://6taf41ajnx8r" path="res://Assets/back-arrow-128.png" id="1_rwlvk"]
-[ext_resource type="Script" uid="uid://tbhdxtvcc8v2" path="res://Scenes/crafting_pair_three.gd" id="1_t75x2"]
-[ext_resource type="Texture2D" uid="uid://5g7wbj2apktn" path="res://Assets/x-mark-128.png" id="2_t75x2"]
+[ext_resource type="Script" uid="uid://tbhdxtvcc8v2" path="res://Scripts/crafting_pair_three.gd" id="1_t75x2"]
 
 [node name="CraftingPairThree" type="Control"]
 layout_mode = 3
@@ -13,46 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t75x2")
-
-[node name="CenterContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 308.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TopCenterButtons" type="HBoxContainer" parent="CenterContainer"]
-layout_mode = 2
-size_flags_horizontal = 5
-size_flags_vertical = 5
-theme_override_constants/separation = 5
-alignment = 1
-
-[node name="BackButton" type="Button" parent="CenterContainer/TopCenterButtons"]
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-icon = ExtResource("1_rwlvk")
-flat = true
-
-[node name="ExitButton" type="Button" parent="CenterContainer/TopCenterButtons"]
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-theme_override_font_sizes/font_size = 75
-icon = ExtResource("2_t75x2")
-flat = true
-icon_alignment = 1
-expand_icon = true
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(3840, 2314)
-layout_mode = 2
-horizontal_scroll_mode = 0
-script = ExtResource("1_4enoh")
-
-[node name="PageContainer" type="VBoxContainer" parent="CenterContainer/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 0
