@@ -1,5 +1,2 @@
 res://Scenes/crafting_pair_three.tscn
-res://Scripts/crafting_pair_three_scrollcontainer.gd
-res://Scenes/crafting_pair_three.gd
-res://Scenes/welcome_screen.tscn
 res://Scripts/crafting_pair_three.gd
