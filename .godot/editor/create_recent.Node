@@ -1,8 +1,8 @@
+HBoxContainer
 VBoxContainer
 OptionButton
 Label
 TextureRect
-HBoxContainer
 Panel
 BoxContainer
 AspectRatioContainer
