@@ -124,32 +124,38 @@ theme_override_icons/icon = ExtResource("4_asssd")
 icon_alignment = 1
 expand_icon = true
 
-[node name="TTS_HBox" type="HBoxContainer" parent="SettingPopup/MainContainer"]
+[node name="Settings_HBox" type="HBoxContainer" parent="SettingPopup/MainContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="SettingPopup/MainContainer/TTS_HBox"]
+[node name="Allignment_VBox" type="VBoxContainer" parent="SettingPopup/MainContainer/Settings_HBox"]
 layout_mode = 2
 
-[node name="SpeakLabel" type="Label" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+[node name="TTS_HBox" type="HBoxContainer" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox"]
+layout_mode = 2
+
+[node name="SpeakLabel" type="Label" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox/TTS_HBox"]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "Speak"
 
-[node name="SpeakCheckBox" type="CheckBox" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+[node name="SpeakCheckBox" type="CheckBox" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox/TTS_HBox"]
 layout_mode = 2
 theme_override_icons/checked = ExtResource("6_wvf1o")
 theme_override_icons/unchecked = ExtResource("7_1vke3")
 icon_alignment = 1
 expand_icon = true
 
-[node name="CardShapeLabel" type="Label" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+[node name="CardShapeOption_HBox" type="HBoxContainer" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox"]
+layout_mode = 2
+
+[node name="CardShapeLabel" type="Label" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox/CardShapeOption_HBox"]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "Card Shape"
 
-[node name="ShapeOptionButton" type="OptionButton" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+[node name="ShapeOptionButton" type="OptionButton" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox/CardShapeOption_HBox"]
 layout_mode = 2
 flat = true
 item_count = 1

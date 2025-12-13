@@ -10,8 +10,8 @@ const SETTINGS_FILE_PATH = "user://settings.save"
 # Node References
 # ====================
 # Adjust the path to where you put the OptionButton
-@onready var speak_checkbox: CheckBox = $MainContainer/TTS_HBox/VBoxContainer2/SpeakCheckBox
-@onready var shape_option_button: OptionButton = $MainContainer/TTS_HBox/VBoxContainer2/ShapeOptionButton
+@onready var speak_checkbox: CheckBox = $MainContainer/Settings_HBox/Allignment_VBox/TTS_HBox/SpeakCheckBox
+@onready var shape_option_button: OptionButton = $MainContainer/Settings_HBox/Allignment_VBox/CardShapeOption_HBox/ShapeOptionButton
 
 # ====================
 # Lifecycle Methods
