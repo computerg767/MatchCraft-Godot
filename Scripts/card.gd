@@ -2,7 +2,11 @@ extends Button
 
 # Signals
 signal flip_animation_finished
-signal card_pressed(card) # Notify main script when this card is pressed
+signal card_pressed(card)
+
+# --- NEW: Shape Definitions ---
+enum CardShape { RECTANGLE = 0, SQUARE = 1 }
+var current_shape: CardShape = CardShape.RECTANGLE
 
 # Card properties
 var card_value = ""
@@ -19,6 +23,8 @@ const FONT_SIZE_PADDING = 4.0
 const FONT_SIZE_SCALE_FACTOR = 0.7
 
 func _ready():
+	add_to_group("cards")
+	
 	# Initialize card UI
 	text = ""
 	prepare_stylebox_overrides()
@@ -35,9 +41,28 @@ func _ready():
 	# Connect signals
 	pressed.connect(_on_pressed)
 	resized.connect(_on_resized)
-
+	
 	# Ensure font size is set on startup
-	_on_resized()
+	# Defer this slightly to allow the parent container to set initial size
+	call_deferred("_on_resized")
+
+func set_shape_mode(index: int):
+	current_shape = index as CardShape
+	
+	if current_shape == CardShape.RECTANGLE:
+		# Rectangle: Stretch to fill
+		size_flags_vertical = Control.SIZE_EXPAND_FILL
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		custom_minimum_size = Vector2.ZERO
+		
+	elif current_shape == CardShape.SQUARE:
+		# Square: Don't stretch, Main.gd will set my custom_minimum_size
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		# We DO NOT need _update_square_aspect() anymore because
+		# main.gd is calculating the perfect size for us.
+	
+	adjust_font_size()
 
 # Handle button press
 func _on_pressed():
@@ -49,24 +74,35 @@ func prepare_stylebox_overrides():
 	for state_name in states:
 		var stylebox = get_theme_stylebox(state_name)
 		if not stylebox:
-			push_warning("No stylebox found for state: " + state_name + " on Button " + name)
+			# If using default theme, this might be null, so we skip warning to keep console clean
 			continue
 
 		var new_stylebox = stylebox.duplicate()
 		if new_stylebox.has_method("set_content_margin_all"):
 			new_stylebox.set_content_margin_all(0)
 		else:
-			# Fallback for older versions or custom StyleBoxes
 			for margin in ["content_margin_left", "content_margin_right", "content_margin_top", "content_margin_bottom"]:
 				if new_stylebox.has_meta(margin):
 					new_stylebox.set_meta(margin, 0)
 
 		add_theme_stylebox_override(state_name, new_stylebox)
 
-# Adjust font size based on card size
+# --- UPDATED: Resize Logic ---
 func _on_resized():
+	if current_shape == CardShape.SQUARE:
+		_update_square_aspect()
+	
 	pivot_offset = size / 2.0
 	adjust_font_size()
+
+# Helper to force square aspect ratio
+func _update_square_aspect():
+	# Get the current width (controlled by the Grid columns)
+	var current_width = size.x
+	
+	# Force height to match width
+	if current_width > 0 and abs(custom_minimum_size.y - current_width) > 0.1:
+		custom_minimum_size.y = current_width
 
 func adjust_font_size():
 	if not is_instance_valid(label):
@@ -81,6 +117,7 @@ func adjust_font_size():
 
 	var text_area_min_dimension = min(available_width, available_height)
 	var new_font_size = int(text_area_min_dimension * FONT_SIZE_SCALE_FACTOR)
+	
 	if new_font_size < 1:
 		new_font_size = 1
 
@@ -114,7 +151,7 @@ func _on_flip_halfway_reveal():
 
 func _on_flip_finished_reveal():
 	is_flipping = false
-	read_card()  # Speak card value after flip
+	read_card()
 	emit_signal("flip_animation_finished")
 
 # Hide the card with flip animation
@@ -151,10 +188,9 @@ func disable_card():
 
 # Read card value aloud using TTS
 func read_card():
-	# Check if TTS is enabled in game settings
 	var game_settings = get_tree().root.get_node_or_null("GameSettings")
 	
-	if game_settings and not game_settings.tts_enabled:
+	if game_settings and "tts_enabled" in game_settings and not game_settings.tts_enabled:
 		return
 
 	if card_value.is_empty():
