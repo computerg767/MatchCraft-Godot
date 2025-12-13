@@ -36,6 +36,7 @@ func _setup_ui() -> void:
 	shape_option_button.clear()
 	shape_option_button.add_item("Rectangle (Fill)") # Index 0
 	shape_option_button.add_item("Square")           # Index 1
+	shape_option_button.get_popup().add_theme_font_size_override("font_size", 128)
 	
 	# Select the current setting
 	shape_option_button.selected = GameSettings.card_shape_mode

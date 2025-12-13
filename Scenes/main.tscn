@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dhlmexai62siw"]
+[gd_scene load_steps=10 format=3 uid="uid://dhlmexai62siw"]
 
 [ext_resource type="Script" uid="uid://mbebcft2s4fl" path="res://Scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cphsk4bfkiehn" path="res://Scenes/Card.tscn" id="2_0xm2m"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cliup5yqsjjea" path="res://Assets/checked-checkbox-128.png" id="4_21xkr"]
 [ext_resource type="Texture2D" uid="uid://5g7wbj2apktn" path="res://Assets/x-mark-128.png" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://byitbh0di4il0" path="res://Assets/unchecked-checkbox-128.png" id="5_6bp64"]
+[ext_resource type="Texture2D" uid="uid://dxbjbs7qyu5nl" path="res://Assets/arrow-204-128.png" id="7_344ge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo1nx"]
 content_margin_left = 0.0
@@ -103,6 +104,8 @@ text = "Card Shape"
 
 [node name="ShapeOptionButton" type="OptionButton" parent="SettingPopup/MainContainer/Settings_HBox/Allignment_VBox/CardShapeOption_HBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 128
+theme_override_icons/arrow = ExtResource("7_344ge")
 flat = true
 item_count = 1
 popup/item_0/id = 0
