@@ -73,18 +73,33 @@ expand_icon = true
 [node name="TTS_HBox" type="HBoxContainer" parent="SettingPopup/MainContainer"]
 layout_mode = 2
 
-[node name="SpeakLabel" type="Label" parent="SettingPopup/MainContainer/TTS_HBox"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="SettingPopup/MainContainer/TTS_HBox"]
+layout_mode = 2
+
+[node name="SpeakLabel" type="Label" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "Speak"
 
-[node name="SpeakCheckBox" type="CheckBox" parent="SettingPopup/MainContainer/TTS_HBox"]
+[node name="SpeakCheckBox" type="CheckBox" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
 layout_mode = 2
 theme_override_icons/checked = ExtResource("4_21xkr")
 theme_override_icons/unchecked = ExtResource("5_6bp64")
 icon_alignment = 1
 expand_icon = true
+
+[node name="CardShapeLabel" type="Label" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+text = "Card Shape"
+
+[node name="ShapeOptionButton" type="OptionButton" parent="SettingPopup/MainContainer/TTS_HBox/VBoxContainer2"]
+layout_mode = 2
+flat = true
+item_count = 1
+popup/item_0/id = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1

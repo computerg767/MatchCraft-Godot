@@ -1,2 +1,8 @@
 res://Scenes/crafting_pair_three.tscn
-res://Scripts/crafting_pair_three.gd
+res://Scripts/card.gd
+res://Scenes/main.tscn
+res://Scripts/GameSettings.gd
+res://Scripts/SettingPopup.gd
+res://Scenes/welcome_screen.tscn
+res://Scenes/Card.tscn
+res://Scripts/main.gd
