@@ -123,7 +123,7 @@ func _create_front_page() -> Control:
 	margin.add_theme_constant_override("margin_bottom", 20)
 
 	var btn = Button.new()
-	btn.text = "Import Front"
+	btn.text = "Import Front Card ..."
 	btn.add_theme_font_size_override("font_size", font_size)
 	btn.pressed.connect(_on_import_front_button_pressed)  # No index needed here
 
@@ -171,7 +171,7 @@ func _create_single_page(index: int) -> Control:
 	margin.add_theme_constant_override("margin_bottom", 20)
 
 	var line_edit = LineEdit.new()
-	line_edit.placeholder_text = "Input..."
+	line_edit.placeholder_text = "Input Card #" + str(index+1) + " Text ..."
 	line_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line_edit.add_theme_font_size_override("font_size", font_size)
 	line_edit.text_changed.connect(_on_text_changed.bind(index))
@@ -179,7 +179,7 @@ func _create_single_page(index: int) -> Control:
 	footer.add_child(line_edit)
 
 	var btn = Button.new()
-	btn.text = "Import " + str(index)
+	btn.text = "Import Card #" + str(index+1) + " ..."
 	btn.add_theme_font_size_override("font_size", font_size)
 	btn.pressed.connect(_on_import_button_pressed.bind(index))
 
