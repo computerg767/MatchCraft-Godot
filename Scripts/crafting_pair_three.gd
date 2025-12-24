@@ -10,7 +10,7 @@ extends Control
 var _scroll_container: ScrollContainer
 var _page_list: VBoxContainer
 
-# This array will hold dictionaries. 
+# This array will hold dictionaries.
 # Example: [{ "texture": Node, "input": Node, "button": Node }, ...]
 var _page_references: Array[Dictionary] = []
 
@@ -20,25 +20,23 @@ func _ready():
 	main_layout.set_anchors_preset(Control.PRESET_FULL_RECT)
 	main_layout.add_theme_constant_override("separation", 0)
 	add_child(main_layout)
-	
+
 	# A. Header
 	var header = ColorRect.new()
 	header.color = Color(1, 1, 1, 0)
 	header.custom_minimum_size.y = top_bar_height
-	
 	var header_hbox = HBoxContainer.new()
 	header_hbox.set_anchors_preset(Control.PRESET_FULL_RECT)
 	header_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	
+
 	var btn_back = Button.new()
-	# Check if file exists to prevent crash if assets are missing during testing
 	if ResourceLoader.exists("res://Assets/back-arrow-128.png"):
 		btn_back.icon = load("res://Assets/back-arrow-128.png")
 	else:
 		btn_back.text = "Back" # Fallback
 	btn_back.flat = true
 	btn_back.pressed.connect(_back_pressed)
-	
+
 	var btn_exit = Button.new()
 	if ResourceLoader.exists("res://Assets/x-mark-128.png"):
 		btn_exit.icon = load("res://Assets/x-mark-128.png")
@@ -46,12 +44,12 @@ func _ready():
 		btn_exit.text = "Exit" # Fallback
 	btn_exit.flat = true
 	btn_exit.pressed.connect(_exit_pressed)
-	
+
 	header_hbox.add_child(btn_back)
 	header_hbox.add_child(btn_exit)
 	header.add_child(header_hbox)
 	main_layout.add_child(header)
-	
+
 	# B. Scroll Area
 	_scroll_container = ScrollContainer.new()
 	_scroll_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -60,17 +58,17 @@ func _ready():
 	_scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_scroll_container.scroll_ended.connect(_on_scroll_ended)
 	main_layout.add_child(_scroll_container)
-	
+
 	# C. Page List
 	_page_list = VBoxContainer.new()
 	_page_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_page_list.add_theme_constant_override("separation", 0)
 	_scroll_container.add_child(_page_list)
-	
+
 	# 2. GENERATE PAGES
 	call_deferred("_generate_pages")
-	
+
 	# 3. HANDLE RESIZING
 	get_tree().root.size_changed.connect(_on_screen_resized)
 
@@ -78,28 +76,33 @@ func _generate_pages():
 	# Clear existing nodes
 	for child in _page_list.get_children():
 		child.queue_free()
-	
+
 	# Clear existing references
 	_page_references.clear()
-		
+
+	# Create the new top page (index 0)
+	var front_page = _create_front_page()
+	_page_list.add_child(front_page)
+
+	# Then generate the rest of the pages (starting from index 1)
 	for i in range(page_count):
 		var page = _create_single_page(i)
 		_page_list.add_child(page)
-		
+
 	# Force an update immediately
 	await get_tree().process_frame
 	_on_screen_resized()
 
-func _create_single_page(index: int) -> Control:
+func _create_front_page() -> Control:
 	var page_root = PanelContainer.new()
 	var style = StyleBoxEmpty.new()
 	page_root.add_theme_stylebox_override("panel", style)
-	page_root.clip_contents = true 
-	
+	page_root.clip_contents = true
+
 	var layout = VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 10)
 	page_root.add_child(layout)
-	
+
 	# --- 1. THE IMAGE ---
 	var texture_rect = TextureRect.new()
 	texture_rect.texture = icon_texture
@@ -109,40 +112,82 @@ func _create_single_page(index: int) -> Control:
 	texture_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	texture_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	layout.add_child(texture_rect)
-	
+
 	# --- 2. THE FOOTER ---
 	var footer = VBoxContainer.new()
 	footer.size_flags_vertical = Control.SIZE_SHRINK_END
-	
+
 	var margin = MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 20)
 	margin.add_theme_constant_override("margin_right", 20)
 	margin.add_theme_constant_override("margin_bottom", 20)
-	
+
+	var btn = Button.new()
+	btn.text = "Import Front"
+	btn.add_theme_font_size_override("font_size", font_size)
+	btn.pressed.connect(_on_import_front_button_pressed)  # No index needed here
+
+	footer.add_child(btn)
+	margin.add_child(footer)
+	layout.add_child(margin)
+
+	# Save reference for future access
+	var page_data = {
+		"root": page_root,
+		"texture_rect": texture_rect,
+		"button": btn
+	}
+	_page_references.append(page_data)
+
+	return page_root
+
+func _create_single_page(index: int) -> Control:
+	var page_root = PanelContainer.new()
+	var style = StyleBoxEmpty.new()
+	page_root.add_theme_stylebox_override("panel", style)
+	page_root.clip_contents = true
+
+	var layout = VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	page_root.add_child(layout)
+
+	# --- 1. THE IMAGE ---
+	var texture_rect = TextureRect.new()
+	texture_rect.texture = icon_texture
+	texture_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	texture_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	texture_rect.custom_minimum_size = Vector2(0, 0)
+	texture_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	texture_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(texture_rect)
+
+	# --- 2. THE FOOTER ---
+	var footer = VBoxContainer.new()
+	footer.size_flags_vertical = Control.SIZE_SHRINK_END
+
+	var margin = MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 20)
+	margin.add_theme_constant_override("margin_right", 20)
+	margin.add_theme_constant_override("margin_bottom", 20)
+
 	var line_edit = LineEdit.new()
 	line_edit.placeholder_text = "Input..."
 	line_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line_edit.add_theme_font_size_override("font_size", font_size)
-	
-	# Optional: Connect text changed to a handler
 	line_edit.text_changed.connect(_on_text_changed.bind(index))
-	
+
 	footer.add_child(line_edit)
-	
+
 	var btn = Button.new()
 	btn.text = "Import " + str(index)
 	btn.add_theme_font_size_override("font_size", font_size)
-	
-	# Connect button to a handler, PASSING THE INDEX
 	btn.pressed.connect(_on_import_button_pressed.bind(index))
-	
+
 	footer.add_child(btn)
-	
 	margin.add_child(footer)
 	layout.add_child(margin)
-	
+
 	# --- 3. SAVE REFERENCES ---
-	# We store the specific nodes in a dictionary so we can access them later
 	var page_data = {
 		"root": page_root,
 		"texture_rect": texture_rect,
@@ -150,36 +195,29 @@ func _create_single_page(index: int) -> Control:
 		"button": btn
 	}
 	_page_references.append(page_data)
-	
+
 	return page_root
 
 # --- NEW FEATURE: INTERACTION HANDLERS ---
-
-# Called when an "Import" button is clicked
 func _on_import_button_pressed(index: int):
 	print("Import button pressed on Page: ", index)
-	
-	# Example: Change button text to show it's active
 	var btn = get_page_element(index, "button") as Button
 	if btn:
 		btn.text = "Selecting..."
-		
-	# HERE you would trigger your file dialog or logic.
-	# When that logic finishes, you call 'update_page_texture(index, new_image)'
 
-# Called when text is typed
+func _on_import_front_button_pressed():
+	print("Import button pressed on Front Page")
+	# Handle front import logic here
+
 func _on_text_changed(new_text: String, index: int):
 	print("Page ", index, " input: ", new_text)
 
 # --- NEW FEATURE: EXTERNAL ACCESS / UPDATING ---
-
-# Call this function to change an image on a specific page dynamically
 func update_page_texture(index: int, new_texture: Texture2D):
 	var tex_rect = get_page_element(index, "texture_rect") as TextureRect
 	if tex_rect:
 		tex_rect.texture = new_texture
 
-# Call this to get the text input from a specific page
 func get_page_input_text(index: int) -> String:
 	var input = get_page_element(index, "line_edit") as LineEdit
 	if input:
@@ -193,7 +231,6 @@ func get_page_element(index: int, element_key: String) -> Node:
 	return null
 
 # --- EXISTING LOGIC ---
-
 func _on_screen_resized():
 	await get_tree().process_frame
 	if not _scroll_container: return
@@ -216,7 +253,6 @@ func _on_scroll_ended():
 
 func _exit_pressed():
 	get_tree().quit()
-	
+
 func _back_pressed():
-	# Changed to safe check, change string to your actual path
 	get_tree().change_scene_to_file("res://Scenes/crafting_pair_amount_selection.tscn")
