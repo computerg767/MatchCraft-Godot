@@ -14,6 +14,9 @@ var _page_list: VBoxContainer
 # Example: [{ "texture": Node, "input": Node, "button": Node }, ...]
 var _page_references: Array[Dictionary] = []
 
+# FileSystem Access
+var file_dialog: FileDialog
+
 func _ready():
 	# 1. BUILD THE UI SKELETON
 	var main_layout = VBoxContainer.new()
@@ -71,7 +74,22 @@ func _ready():
 
 	# 3. HANDLE RESIZING
 	get_tree().root.size_changed.connect(_on_screen_resized)
-
+	
+	# Initialize FileDialog
+	file_dialog = FileDialog.new()
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	file_dialog.add_filter("*.png; PNG Image")
+	file_dialog.add_filter("*.jpg; JPG Image")
+	file_dialog.add_filter("*.jpeg; JPEG Image")
+	file_dialog.add_filter("*.webp; WebP Image")
+	file_dialog.add_filter("*.svg; SVG Image")
+	file_dialog.dir_selected.connect(_on_file_selected)
+	file_dialog.file_selected.connect(_on_file_selected)
+	file_dialog.canceled.connect(_on_file_dialog_canceled)
+	
+	add_child(file_dialog)
+	
 func _generate_pages():
 	# Clear existing nodes
 	for child in _page_list.get_children():
@@ -198,16 +216,18 @@ func _create_single_page(index: int) -> Control:
 
 	return page_root
 
+var _import_target_page_index: int = -1
+
 # --- NEW FEATURE: INTERACTION HANDLERS ---
 func _on_import_button_pressed(index: int):
 	print("Import button pressed on Page: ", index)
-	var btn = get_page_element(index, "button") as Button
-	if btn:
-		btn.text = "Selecting..."
+	_import_target_page_index = index
+	file_dialog.popup_centered()
 
 func _on_import_front_button_pressed():
 	print("Import button pressed on Front Page")
-	# Handle front import logic here
+	_import_target_page_index = 0
+	file_dialog.popup_centered()
 
 func _on_text_changed(new_text: String, index: int):
 	print("Page ", index, " input: ", new_text)
@@ -256,3 +276,22 @@ func _exit_pressed():
 
 func _back_pressed():
 	get_tree().change_scene_to_file("res://Scenes/crafting_pair_amount_selection.tscn")
+
+func _on_file_selected(path: String):
+	if _import_target_page_index == -1:
+		return
+
+	var image = Image.new()
+	var err = image.load(path)
+	if err != OK:
+		print("Failed to load image: ", path)
+		return
+
+	var texture = ImageTexture.create_from_image(image)
+	update_page_texture(_import_target_page_index, texture)
+
+	# Reset target index
+	_import_target_page_index = -1
+
+func _on_file_dialog_canceled():
+	_import_target_page_index = -1
