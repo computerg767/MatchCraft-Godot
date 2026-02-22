@@ -1,3 +1,7 @@
-res://Scenes/Card.tscn::3b219714acca07ecbc9c2d231c4fe1a0::1750784374::res://.godot/exported/133200997/export-57e0a9317b8099849818b2c0b74049d1-Card.scn
-res://Scenes/main.tscn::ec3b6bf5834ae0584a307f59f617a0cd::1750784374::res://.godot/exported/133200997/export-2ddd04d543d5858e7f20c9299a8b5096-main.scn
-res://Scenes/welcome_screen.tscn::29692e31dd82b28381fe0fc1d377df09::1750784374::res://.godot/exported/133200997/export-aca2e00e97c9b59c87a9984317018a65-welcome_screen.scn
+res://Scenes/Card.tscn::baa6f44d1965997c4ce31c035a635a14::1771523436::res://.godot/exported/133200997/export-57e0a9317b8099849818b2c0b74049d1-Card.scn
+res://Scenes/main.tscn::6b18b027a6e54a8d0904b06581d31647::1771523436::res://.godot/exported/133200997/export-2ddd04d543d5858e7f20c9299a8b5096-main.scn
+res://Scenes/welcome_screen.tscn::29065d9af147cb0722367dc81cae7f6c::1771523436::res://.godot/exported/133200997/export-aca2e00e97c9b59c87a9984317018a65-welcome_screen.scn
+res://Scenes/after_craft_game_clicked.tscn::8ffce76236e8143e2ea30c564f9e349c::1771523436::res://.godot/exported/133200997/export-8b44ee089cb9f54477489743a8bf65df-after_craft_game_clicked.scn
+res://Scenes/after_start_game_clicked.tscn::1da083ef0881e0675f8641bb3c65ea8a::1771523436::res://.godot/exported/133200997/export-22dfe8f64f761335c842f5b471b56529-after_start_game_clicked.scn
+res://Scenes/crafting_pair_amount_selection.tscn::d3b5a492d6d74af213871cd648a441a1::1771523436::res://.godot/exported/133200997/export-34b424a69063a700ba9f22b03c47896c-crafting_pair_amount_selection.scn
+res://Scenes/crafting_pair_three.tscn::8780ab14ebafedfd51ba31dd2693a922::1771523436::res://.godot/exported/133200997/export-88561cc832f6e66cc989322d7e48203c-crafting_pair_three.scn

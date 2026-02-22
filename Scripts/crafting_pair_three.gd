@@ -84,6 +84,12 @@ func _ready():
 	file_dialog.add_filter("*.jpeg; JPEG Image")
 	file_dialog.add_filter("*.webp; WebP Image")
 	file_dialog.add_filter("*.svg; SVG Image")
+	file_dialog.min_size = Vector2(3840, 2160)
+	file_dialog.display_mode = FileDialog.DISPLAY_THUMBNAILS
+	file_dialog.add_theme_font_size_override("font_size", 5112)
+	file_dialog.add_theme_constant_override("icon_max_width", 256)
+	file_dialog.add_theme_constant_override("v_separation", 80)
+	file_dialog.add_theme_constant_override("h_separation", 80)
 	file_dialog.dir_selected.connect(_on_file_selected)
 	file_dialog.file_selected.connect(_on_file_selected)
 	file_dialog.canceled.connect(_on_file_dialog_canceled)
@@ -104,7 +110,7 @@ func _generate_pages():
 
 	# Then generate the rest of the pages (starting from index 1)
 	for i in range(page_count):
-		var page = _create_single_page(i)
+		var page = _create_single_page(i + 1)
 		_page_list.add_child(page)
 
 	# Force an update immediately
@@ -143,7 +149,7 @@ func _create_front_page() -> Control:
 	var btn = Button.new()
 	btn.text = "Import Front Card ..."
 	btn.add_theme_font_size_override("font_size", font_size)
-	btn.pressed.connect(_on_import_front_button_pressed)  # No index needed here
+	btn.pressed.connect(_on_import_front_button_pressed) # No index needed here
 
 	footer.add_child(btn)
 	margin.add_child(footer)
@@ -189,7 +195,7 @@ func _create_single_page(index: int) -> Control:
 	margin.add_theme_constant_override("margin_bottom", 20)
 
 	var line_edit = LineEdit.new()
-	line_edit.placeholder_text = "Input Card #" + str(index+1) + " Text ..."
+	line_edit.placeholder_text = "Input Card #" + str(index) + " Text ..."
 	line_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line_edit.add_theme_font_size_override("font_size", font_size)
 	line_edit.text_changed.connect(_on_text_changed.bind(index))
@@ -197,7 +203,7 @@ func _create_single_page(index: int) -> Control:
 	footer.add_child(line_edit)
 
 	var btn = Button.new()
-	btn.text = "Import Card #" + str(index+1) + " ..."
+	btn.text = "Import Card #" + str(index + 1) + " ..."
 	btn.add_theme_font_size_override("font_size", font_size)
 	btn.pressed.connect(_on_import_button_pressed.bind(index))
 
@@ -220,14 +226,41 @@ var _import_target_page_index: int = -1
 
 # --- NEW FEATURE: INTERACTION HANDLERS ---
 func _on_import_button_pressed(index: int):
-	print("Import button pressed on Page: ", index)
 	_import_target_page_index = index
-	file_dialog.popup_centered()
+	_open_platform_file_picker()
 
 func _on_import_front_button_pressed():
-	print("Import button pressed on Front Page")
 	_import_target_page_index = 0
-	file_dialog.popup_centered()
+	_open_platform_file_picker()
+
+func _open_platform_file_picker():
+	# 1. Check if we are on a platform that supports Native Dialogs
+	if Engine.has_singleton("NativeDialogs"):
+		var dialog = NativeFileDialog.new()
+		dialog.title = "Select Card Image"
+		dialog.mode = NativeFileDialog.FILE_MODE_OPEN_FILE
+		dialog.add_filter("*.png, *.jpg, *.jpeg, *.webp ; Images")
+		
+		# Connect the signal for when the user selects an image
+		dialog.file_selected.connect(_on_native_file_selected)
+		dialog.show()
+	else:
+		# 2. Desktop/Fallback (for your 4K Editor testing)
+		DisplayServer.file_dialog_show(
+			"Select Image", "", "", false,
+			DisplayServer.FILE_DIALOG_MODE_OPEN_FILE,
+			["*.png", "*.jpg", "*.jpeg", "*.webp"],
+			_on_file_selected
+		)
+
+func _on_native_file_selected(path: String):
+	if path == "": return
+	
+	# Load the image from the path provided by the OS
+	var image = Image.load_from_file(path)
+	if image:
+		var texture = ImageTexture.create_from_image(image)
+		update_page_texture(_import_target_page_index, texture)
 
 func _on_text_changed(new_text: String, index: int):
 	print("Page ", index, " input: ", new_text)
@@ -277,20 +310,29 @@ func _exit_pressed():
 func _back_pressed():
 	get_tree().change_scene_to_file("res://Scenes/crafting_pair_amount_selection.tscn")
 
-func _on_file_selected(path: String):
-	if _import_target_page_index == -1:
+# The underscore prefix tells Godot: "I know I'm not using this, don't warn me."
+func _on_file_selected(arg1 = null, arg2 = null, _arg3 = null):
+	var path: String = ""
+	
+	# CASE 1: Called by DisplayServer (PC)
+	# arg1: status, arg2: paths, _arg3: filter_index
+	if typeof(arg1) == TYPE_BOOL:
+		if arg1 and arg2.size() > 0:
+			path = arg2[0]
+			
+	# CASE 2: Called by FileDialog Node (Mobile)
+	elif typeof(arg1) == TYPE_STRING:
+		path = arg1
+
+	if path == "" or _import_target_page_index == -1:
+		_import_target_page_index = -1
 		return
 
-	var image = Image.new()
-	var err = image.load(path)
-	if err != OK:
-		print("Failed to load image: ", path)
-		return
-
-	var texture = ImageTexture.create_from_image(image)
-	update_page_texture(_import_target_page_index, texture)
-
-	# Reset target index
+	var image = Image.load_from_file(path)
+	if image:
+		var texture = ImageTexture.create_from_image(image)
+		update_page_texture(_import_target_page_index, texture)
+	
 	_import_target_page_index = -1
 
 func _on_file_dialog_canceled():
