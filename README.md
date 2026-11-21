@@ -1,59 +1,55 @@
 # MatchCraft-Godot ⚔️🧩 *(DEPRECATED)*
 
-> **Status: Archived / Deprecated** — Built on **Godot 4.6** (`GL Compatibility`), this project is no longer maintained. Core mechanics and design choices collided head-on with how Godot expects UI, scaling, state, and exports to work—so the project was retired so the lessons learned can fuel a cleaner build.
+> **Status: Archived / Deprecated** — Built on **Godot 4.6** (`GL Compatibility`), this project is no longer maintained. Core mechanics, container layout fighting, scene-swap state loss, and mobile export/dialog assumptions collided head-on with how Godot is designed to work—so the project was archived to preserve the lessons learned.
 
 ---
 
 ## 📜 The Legend of MatchCraft-Godot
 
-It began with a deceptively simple vision: **MatchCraft**—a card-and-crafting matching experience where players could craft/customize cards and play across screens. With a bold star-and-pencil emblem and big ambitions, **MatchCraft-Godot** marched into the engine ready to conquer.
+It started with an ambitious, heartfelt idea: **MatchCraft**—a custom card-matching and crafting game where players could craft their own cards (custom text and imported images), choose pair counts, and play with spoken card feedback.
 
-Instead, the repo became a chronicle of **fighting the engine's design grain**. Every system pushed back harder than expected, turning straightforward features into tangled workarounds until calling time of death became the smartest move in the room.
-
----
-
-## ⚙️ What Was Under the Hood
-
-From the project configuration and scenes, **MatchCraft-Godot** took shape around:
-
-* **Engine & Renderer:** Godot `4.6` running on the `GL Compatibility` renderer (`gl_compatibility`) with ETC2/ASTC texture compression enabled[cite: 5].
-* **Display & Scaling:** A `3840×2160` (4K) base viewport in fullscreen mode (`mode=3`), using `viewport` stretch mode and `expand` aspect—an aggressive canvas choice that heavily shapes `Control` node layouts, font sizing, and hit targets[cite: 5].
-* **Architecture & Addons:**
-  * Autoload singleton: `GameSettings` (`res://Scripts/GameSettings.gd`)[cite: 5]
-  * Global node group: `cards`[cite: 5]
-  * Enabled editor plugin: `native_dialogs` (`res://addons/native_dialogs/plugin.cfg`)[cite: 5]
-  * Input: Mouse-to-touch emulation enabled (`pointing/emulate_touch_from_mouse=true`)[cite: 5]
-* **Target Platforms:** Export presets configured for **Android** (`Match Craft 1.0.apk`) and **iOS** (including photo library access wording for customizing cards)[cite: 2].
+Instead, **MatchCraft-Godot** became a textbook saga of **wrestling Godot's architecture**. Every step forward—from snap-scrolling card crafters to native file pickers and 4K UI scaling—ran straight into engine conventions that demanded a different design from the ground up.
 
 ---
 
-## 💥 Why It Fell (Architectural Clashes)
+## ⚙️ Architecture & What Was Built
 
-* **Fighting Godot's Scene & Control Paradigm:** Matching games and dynamic card/crafting UIs thrive on clean data-driven models decoupled from UI nodes. Mixing gameplay state, layout scaling, and scene/node lifecycles creates friction fast in Godot.
-* **4K `viewport` Scaling Pressure:** Locking a `3840×2160` base resolution with `viewport` stretch mode forces the entire virtual canvas to render at high resolution and scale dynamically, magnifying any layout, container, or dynamic font-sizing quirks[cite: 5].
-* **Workaround Gravity:** Fixing one layout or state issue with scene-level band-aids made the next screen harder to wire up cleanly.
-* **Unfinished Export & Platform Polish:** Presets show early-stage rough edges—such as Android only enabling `x86_64` (emulator/desktop ABI rather than `arm64-v8a` for most real phones) and placeholder package naming (`com.example.$genname`)[cite: 2].
+* **Engine & Renderer:** Godot `4.6` using the `GL Compatibility` renderer with ETC2/ASTC texture compression enabled.
+* **Display Setup:** A `3840×2160` base viewport in fullscreen mode with `viewport` stretch mode and `expand` aspect, plus mouse-to-touch emulation enabled.
+* **Scenes & Scripts:**
+  * **Screen Flow & Navigation:** Multi-scene transitions via `get_tree().change_scene_to_file(...)` across entry, craft-selection, pair-amount selection (`3` through `8` options), and main play screens.
+  * **Card Crafter (`crafting_pair_three.gd`):** Dynamically builds a vertical `ScrollContainer` of full-height pages with snap scrolling (`_on_scroll_ended`), text inputs (`LineEdit`), image import buttons, and `NativeDialogs` / `FileDialog` hooks.
+  * **Card Node (`card.gd`):** A `Button`-based card with a `Label`, `RECTANGLE` vs. `SQUARE` shape modes, dynamic font scaling on resize, `Tween` horizontal flip animations (`reveal` / `hide_card`), match disabling, and English TTS readout via `DisplayServer.tts_speak` (respecting a `GameSettings` autoload toggle).
+* **Export Targets:** Configured presets for **Android** (`Match Craft 1.0.apk`, currently targeting `x86_64`) and **iOS** (including photo library usage copy for customizing cards).
 
 ---
 
-## 🧠 Battle Scars & Lessons Salvaged
+## 💥 Why It Was Deprecated (Architectural Clashes & Gotchas)
 
-1. **Separate Data & Rules from Nodes:** Keep card definitions, crafting recipes, and match logic in pure data structures/resources—let scenes be dumb views that react to state.
-2. **Design Layout & Resolution Early:** Test `Control` containers, aspect ratios, and dynamic text sizing early instead of discovering scaling surprises late.
-3. **Keep Export Targets Honest:** Verify real-device ABIs (`arm64-v8a`), bundle/package IDs, and permissions before treating an export preset as ready[cite: 2].
-4. **Know When to Sunset:** Archiving a repo cleanly beats forcing a square peg into a round hole for months.
+* **Fighting Container Layout & Resize Loops:** Manually overriding `custom_minimum_size`, `size.y`, and `pivot_offset` while awaiting process frames and reacting to viewport resizes clashes with Godot's `Control` container pass lifecycle—especially when paired with a 4K virtual resolution and oversized theme overrides (`font_size = 5112` on `FileDialog`).
+* **Scene Transitions Without Persistent Game State:** Using `change_scene_to_file()` tears down the current scene tree, meaning custom-crafted card text and imported textures in the crafting flow aren't carried into a persistent match state.
+* **Platform & Dialog Friction:** Mixing `NativeDialogs` singleton checks, `DisplayServer.file_dialog_show`, and `FileDialog` (`ACCESS_FILESYSTEM`) creates friction across desktop vs. sandboxed mobile file/photo pickers, alongside unfinished mobile export details (such as Android having only `x86_64` checked and a template package ID).
+* **Unfinished Mode Branches & Dead Ends:** Several mode buttons (such as pair counts `4` through `8` in `crafting_pair_amount_selection.gd` and an existing-game handler) were wired to `get_tree().quit()` as placeholders rather than full gameplay branches.
+* **Coupled Card Logic:** Putting flip tweens, font math, stylebox overrides, and TTS directly inside the `Button` node made state management harder to scale cleanly.
+
+---
+
+## 🧠 Lessons Salvaged from the Wreckage
+
+1. **Let Containers Own Layout:** Work *with* Godot's `Control` containers, anchors, and size flags instead of manually forcing sizes during resize callbacks.
+2. **Decouple State & Crafted Data from Scenes:** Store crafted decks, card pairs, and match rules in dedicated data structures/resources/autoloads that survive scene changes.
+3. **Wire Core Loops Before Edge Modes:** Get one complete end-to-end loop (`Craft → Save Deck → Play Match → Win/Reset`) working cleanly before expanding pair counts or platform polish.
+4. **Validate Mobile Pickers & Exports Early:** Test real device file/photo picking and target ABIs (`arm64-v8a` for Android) early rather than leaving export presets half-configured.
 
 ---
 
 ## 🗂️ Repository Status
 
-* **Maintenance:** **Deprecated / Archived** — No active feature development.
-* **Purpose:** Preserved as a learning artifact, UI/scene experiment, and cautionary tale of what *not* to force in Godot.
+* **State:** **Deprecated / Archived** — No longer actively maintained.
+* **Intent:** Kept as a historical snapshot, UI/crafting prototype, and reminder of architectural lessons learned.
 
 ---
 
 ## 🕯️ Epilogue
 
-To the late nights spent wrestling nodes, signals, and scenes: **respect**. A deprecated repo isn't wasted effort—it's tuition paid in full for the next build.
-
-*MatchCraft-Godot — retired with honor.*
+Every deprecated prototype leaves behind real engineering clarity. **MatchCraft-Godot** may be retired in this repo, but the idea—and everything learned trying to bend it into Godot—lives on for whatever gets built next.
