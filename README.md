@@ -1,45 +1,59 @@
 # MatchCraft-Godot ⚔️🧩 *(DEPRECATED)*
 
-> **Status: Archived / Deprecated** — This project is no longer actively maintained. Core mechanics collided head-on with how Godot is architecturally designed to work, leading to an intentional sunsetting of this repository so lessons learned can power future builds.
+> **Status: Archived / Deprecated** — Built on **Godot 4.6** (`GL Compatibility`), this project is no longer maintained. Core mechanics and design choices collided head-on with how Godot expects UI, scaling, state, and exports to work—so the project was retired so the lessons learned can fuel a cleaner build.
 
 ---
 
-## 📜 The Tale of MatchCraft-Godot
+## 📜 The Legend of MatchCraft-Godot
 
-Every great experiment starts with a bold idea: mash up tactical matching mechanics with the depth and flexibility of **Godot**. On paper, it sounded like a match made in game-dev heaven. In practice, **MatchCraft-Godot** became a classic case study of fighting the engine instead of flowing with it.
+It began with a deceptively simple vision: **MatchCraft**—a card-and-crafting matching experience where players could craft/customize cards and play across screens. With a bold star-and-pencil emblem and big ambitions, **MatchCraft-Godot** marched into the engine ready to conquer.
 
-Rather than forcing square pegs into round holes indefinitely, this repository stands as a proud monument to trying something ambitious, hitting an architectural wall, and knowing when to call it a day. Sometimes the best engineering move isn't pushing harder—it's taking the post-mortem notes and moving on to greener pastures.
-
----
-
-## ⚠️ Why It Was Deprecated
-
-* **Architectural Friction with Godot:** Key systems and state-handling patterns required by the concept clashed with Godot's scene tree, node lifecycle, and design philosophy.
-* **Escalating Workarounds:** Keeping things moving meant stacking hacks on top of workarounds, turning iteration into an uphill battle rather than a creative playground.
-* **Strategic Pivot:** Sunsetting this repo frees up energy to either rethink the mechanics from the ground up or take the core concept into an architecture better suited to how it wants to run.
+Instead, the repo became a chronicle of **fighting the engine's design grain**. Every system pushed back harder than expected, turning straightforward features into tangled workarounds until calling time of death became the smartest move in the room.
 
 ---
 
-## 🧠 Lessons Salvaged from the Wreckage
+## ⚙️ What Was Under the Hood
 
-Even a deprecated repo leaves behind battle scars worth remembering:
+From the project configuration and scenes, **MatchCraft-Godot** took shape around:
 
-1. **Respect the Engine's Gravity:** When an engine pushes back hard against a core system, it's usually a sign to examine whether your data/state model aligns with its strengths.
-2. **Prototype Fast, Fail Cheap:** Exploring the idea in code answered real questions that theorizing never could.
-3. **Cleanly Close the Chapter:** Leaving an honest `README.md` beats letting a mysterious half-broken repo rot in silence.
-
----
-
-## 🗂️ Repository State
-
-* **Codebase:** Incomplete / experimental / broken in places.
-* **Issues & PRs:** Closed to new feature work; kept as a historical snapshot.
-* **Usage:** Feel free to browse for curiosity, inspiration, or cautionary tales—just don't expect plug-and-play stability.
+* **Engine & Renderer:** Godot `4.6` running on the `GL Compatibility` renderer (`gl_compatibility`) with ETC2/ASTC texture compression enabled[cite: 5].
+* **Display & Scaling:** A `3840×2160` (4K) base viewport in fullscreen mode (`mode=3`), using `viewport` stretch mode and `expand` aspect—an aggressive canvas choice that heavily shapes `Control` node layouts, font sizing, and hit targets[cite: 5].
+* **Architecture & Addons:**
+  * Autoload singleton: `GameSettings` (`res://Scripts/GameSettings.gd`)[cite: 5]
+  * Global node group: `cards`[cite: 5]
+  * Enabled editor plugin: `native_dialogs` (`res://addons/native_dialogs/plugin.cfg`)[cite: 5]
+  * Input: Mouse-to-touch emulation enabled (`pointing/emulate_touch_from_mouse=true`)[cite: 5]
+* **Target Platforms:** Export presets configured for **Android** (`Match Craft 1.0.apk`) and **iOS** (including photo library access wording for customizing cards)[cite: 2].
 
 ---
 
-## 🙏 Final Words
+## 💥 Why It Fell (Architectural Clashes)
 
-To the hours spent debugging node trees, chasing weird state bugs, and wondering *why* something worked in theory and rebelled in practice: **respect**. Every "failed" or deprecated experiment is still part of the craft.
+* **Fighting Godot's Scene & Control Paradigm:** Matching games and dynamic card/crafting UIs thrive on clean data-driven models decoupled from UI nodes. Mixing gameplay state, layout scaling, and scene/node lifecycles creates friction fast in Godot.
+* **4K `viewport` Scaling Pressure:** Locking a `3840×2160` base resolution with `viewport` stretch mode forces the entire virtual canvas to render at high resolution and scale dynamically, magnifying any layout, container, or dynamic font-sizing quirks[cite: 5].
+* **Workaround Gravity:** Fixing one layout or state issue with scene-level band-aids made the next screen harder to wire up cleanly.
+* **Unfinished Export & Platform Polish:** Presets show early-stage rough edges—such as Android only enabling `x86_64` (emulator/desktop ABI rather than `arm64-v8a` for most real phones) and placeholder package naming (`com.example.$genname`)[cite: 2].
 
-*MatchCraft-Godot — gone, not forgotten, and ready to be reborn differently someday.*
+---
+
+## 🧠 Battle Scars & Lessons Salvaged
+
+1. **Separate Data & Rules from Nodes:** Keep card definitions, crafting recipes, and match logic in pure data structures/resources—let scenes be dumb views that react to state.
+2. **Design Layout & Resolution Early:** Test `Control` containers, aspect ratios, and dynamic text sizing early instead of discovering scaling surprises late.
+3. **Keep Export Targets Honest:** Verify real-device ABIs (`arm64-v8a`), bundle/package IDs, and permissions before treating an export preset as ready[cite: 2].
+4. **Know When to Sunset:** Archiving a repo cleanly beats forcing a square peg into a round hole for months.
+
+---
+
+## 🗂️ Repository Status
+
+* **Maintenance:** **Deprecated / Archived** — No active feature development.
+* **Purpose:** Preserved as a learning artifact, UI/scene experiment, and cautionary tale of what *not* to force in Godot.
+
+---
+
+## 🕯️ Epilogue
+
+To the late nights spent wrestling nodes, signals, and scenes: **respect**. A deprecated repo isn't wasted effort—it's tuition paid in full for the next build.
+
+*MatchCraft-Godot — retired with honor.*
